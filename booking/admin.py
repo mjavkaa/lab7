@@ -47,7 +47,7 @@ class HotelAdmin(admin.AdminSite):
                     values = []
                     for name in fields:
                         value = getattr(obj, name)
-                        if timezone.is_aware(value) if hasattr(value, 'tzinfo') else False:
+                        if hasattr(value, 'tzinfo') and timezone.is_aware(value):
                             value = timezone.localtime(value).replace(tzinfo=None)
                         if isinstance(value, str) or hasattr(value, '_meta'):
                             value = str(value)

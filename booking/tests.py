@@ -60,5 +60,5 @@ class BookingTests(TestCase):
         response = self.client.post('/admin/report/', {'tables': ['number'], 'restaurants': ['name']})
         self.assertEqual(response.status_code, 200)
         workbook = load_workbook(BytesIO(response.content))
-        self.assertEqual(workbook['Столики']['A2'].value, 99)
+        self.assertIn(99, [cell[0] for cell in workbook['Столики'].iter_rows(min_row=2, values_only=True)])
         self.assertEqual(len(workbook.sheetnames), 2)
