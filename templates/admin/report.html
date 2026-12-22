@@ -1,0 +1,2 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}<h1>Выберите таблицы и поля для отчёта</h1><form method="post">{% csrf_token %}{{ form.as_p }}<input type="submit" value="Скачать XLSX"></form>{% endblock %}
