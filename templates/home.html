@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero"><h1>AMANPULO</h1><p>Отель и ресторан Beach Club</p><a class="button" href="#restaurant">Забронировать столик</a></section>
+<section class="content" id="restaurant"><h2>Ресторан Beach Club</h2><p>Выберите столик, дату и время посещения.</p>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Номер столика или ресторан"><button>Найти</button><a href="{% url 'home' %}#restaurant">Сбросить</a></form>
+<div class="tables">{% for table in tables %}<article><div class="table-icon">○</div><h3>Столик №{{ table.number }}</h3><p>{{ table.restaurant }}</p><a class="button" href="{% url 'book' table.pk %}">Забронировать</a></article>{% empty %}<p>Столики не найдены.</p>{% endfor %}</div>
+{% if not user.is_authenticated %}<p>Для бронирования необходимо войти или зарегистрироваться.</p>{% endif %}</section>
+{% endblock %}

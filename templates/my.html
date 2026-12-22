@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<section class="content"><h2>Мои бронирования</h2><div class="tables">{% for booking in bookings %}<article><h3>Столик №{{ booking.table.number }}</h3><p>{{ booking.date }} · {{ booking.time|time:'H:i' }}</p><p>Комната: {{ booking.room }}</p><form method="post" action="{% url 'cancel' booking.pk %}">{% csrf_token %}<button>Отменить</button></form></article>{% empty %}<p>У вас пока нет бронирований.</p>{% endfor %}</div><p><a href="{% url 'home' %}">Вернуться к выбору столика</a></p></section>{% endblock %}

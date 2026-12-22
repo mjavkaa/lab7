@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<section class="panel"><h2>{{ title }}</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Подтвердить</button></form>{% if title == 'Вход' %}<p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>{% endif %}</section>{% endblock %}
